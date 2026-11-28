@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>SAIF NYX PANEL</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--gold:#d6ad55;--muted:#aaa;--line:#292929}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f2e9;font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;background:#090909ee;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);z-index:5}
+.nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:19px}.nav a{color:#ddd;text-decoration:none;margin-left:15px;font-size:14px}
+button,.btn{border:0;border-radius:10px;background:var(--gold);color:#17120a;font-weight:800;padding:11px 15px;cursor:pointer;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:28px 20px}
+.hero{padding:58px 30px;border:1px solid #3b3020;border-radius:22px;background:radial-gradient(ellipse at 85% 20%,#493719 0,transparent 40%),linear-gradient(135deg,#191919,#090909)}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(34px,7vw,62px);margin:14px 0}.hero p{max-width:620px;color:#c7c2b8;line-height:1.65}
+h2{color:var(--gold);margin-top:38px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.card h3{margin-top:0}.muted{color:var(--muted);font-size:14px;line-height:1.5}
+label{display:block;color:#c9c2b4;font-size:13px;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #3a3a3a;border-radius:9px;background:#0d0d0d;color:white}
+.result{font-size:24px;color:var(--gold);font-weight:bold;margin:12px 0}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+footer{border-top:1px solid var(--line);color:#888;text-align:center;padding:25px;margin-top:45px;font-size:13px}
+.notice{font-size:12px;color:#b9b1a2;margin-top:12px}
+@media(max-width:600px){.nav{align-items:flex-start;flex-direction:column}.nav a{margin:0 12px 0 0}.hero{padding:35px 22px}.wrap{padding:20px 15px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">SAIF NYX PANEL</div><nav><a href="#home">Home</a><a href="#services">Services</a><a href="#calculator">Calculator</a><a href="#account">Account</a></nav><button id="currencyBtn" type="button">Currency: MYR</button></div></header>
+<main class="wrap">
+<section class="hero" id="home"><div class="eyebrow">BLACK & GOLD • SOCIAL MEDIA SERVICES</div><h1>Grow Your Social Presence.</h1><p>Welcome to SAIF NYX PANEL — a clean, mobile-friendly starter storefront concept for browsing social media service categories and estimating an order total.</p><a class="btn" href="#services">Explore Services</a></section>
+<section id="services"><h2>Services Catalog</h2><div class="grid">
+<div class="card"><h3>Instagram</h3><p class="muted">Followers, likes and engagement service categories.</p><button onclick="chooseService('Instagram Followers',12)">Select service</button></div>
+<div class="card"><h3>TikTok</h3><p class="muted">Followers, likes and video-view service categories.</p><button onclick="chooseService('TikTok Views',4)">Select service</button></div>
+<div class="card"><h3>Facebook</h3><p class="muted">Page likes, followers and post engagement categories.</p><button onclick="chooseService('Facebook Page Likes',9)">Select service</button></div>
+<div class="card"><h3>YouTube</h3><p class="muted">Views, likes and channel growth service categories.</p><button onclick="chooseService('YouTube Views',7)">Select service</button></div>
+</div><p class="notice">Demo catalog only. These sample rates are placeholders, not live supplier prices or a promise of delivery.</p></section>
+<section id="calculator"><h2>Order Calculator</h2><div class="card">
+<label for="service">Service</label><select id="service"><option value="12">Instagram Followers</option><option value="4">TikTok Views</option><option value="9">Facebook Page Likes</option><option value="7">YouTube Views</option></select>
+<div class="row"><div><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" value="1000"></div><div><label>Estimated total</label><div class="result" id="total">RM 12.00</div></div></div>
+<p class="muted">Illustrative calculation: sample rate per 1,000 units × quantity. No payment is collected.</p></div></section>
+<section id="account"><h2>Login / Register Preview</h2><div class="grid"><div class="card"><h3>Login</h3><label>Email</label><input type="email" placeholder="you@example.com"><label>Password</label><input type="password" placeholder="Password"><p><button type="button" onclick="alert('Demo only — authentication is not connected.')">Login</button></p></div><div class="card"><h3>Create account</h3><label>Name</label><input placeholder="Your name"><label>Email</label><input type="email" placeholder="you@example.com"><label>Password</label><input type="password" placeholder="Create a password"><p><button type="button" onclick="alert('Demo only — registration is not connected.')">Register</button></p></div></div><p class="notice">This is a front-end demo. Login, registration, wallet/funds, payments, API connections and supplier order processing are not implemented.</p></section>
+</main><footer>© <span id="year"></span> SAIF NYX PANEL • Starter frontend demo</footer>
+<script>
+let currency='MYR';
+const rates={MYR:1,USD:0.21};
+function updateTotal(){const rate=Number(document.getElementById('service').value);const qty=Math.max(0,Number(document.getElementById('quantity').value)||0);const total=rate*qty/1000*rates[currency];document.getElementById('total').textContent=(currency==='MYR'?'RM ':'$')+total.toFixed(2);}
+function chooseService(name,rate){const s=document.getElementById('service');for(const o of s.options){if(o.text===name){s.value=String(rate);break;}}updateTotal();document.getElementById('calculator').scrollIntoView({behavior:'smooth'});}
+document.getElementById('currencyBtn').addEventListener('click',()=>{currency=currency==='MYR'?'USD':'MYR';document.getElementById('currencyBtn').textContent='Currency: '+currency;updateTotal();});
+document.getElementById('service').addEventListener('change',updateTotal);
+document.getElementById('quantity').addEventListener('input',updateTotal);
+document.getElementById('year').textContent=new Date().getFullYear();updateTotal();
+</script>
+</body></html>
